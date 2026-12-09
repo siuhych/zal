@@ -9,14 +9,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ЗАЛ">
-<meta name="description" content="ЗАЛ — журнал тренировок: рабочие веса, подходы, прогресс, таймер отдыха. Данные только на твоём устройстве.">
+<meta name="description" content="ЗАЛ — журнал тренировок: рабочие веса, свои группы мышц, прогресс, таймер отдыха. Данные только на твоём устройстве.">
 <title>ЗАЛ — журнал тренировок</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0F'/%3E%3Crect x='10' y='26' width='8' height='12' rx='2' fill='%23FFC53D'/%3E%3Crect x='20' y='18' width='9' height='28' rx='3' fill='%23F5A301'/%3E%3Crect x='35' y='18' width='9' height='28' rx='3' fill='%23F5A301'/%3E%3Crect x='46' y='26' width='8' height='12' rx='2' fill='%23FFC53D'/%3E%3Crect x='27' y='29' width='10' height='6' fill='%23E8ECF4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0C0F;--s2:#1B1E26;--s3:#242835;--line:#2A2F3A;--line2:#3A4150;--tx:#F2F4F8;--mut:#9AA3B2;--dim:#6E7684;--acc:#FFC53D;--acc2:#F5A301;--ink:#1A1204;--red:#FF5257;--blue:#4D8DFF;--green:#3ECF7A;--chalk:#E8ECF4;--orange:#FF8A2A;--navH:64px;--topH:58px;--pillSpace:0px;--r:16px;--disp:'Unbounded',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+:root{--bg:#0B0C0F;--s2:#1B1E26;--s3:#242835;--line:#2A2F3A;--line2:#3A4150;--tx:#F2F4F8;--mut:#9AA3B2;--dim:#6E7684;--acc:#FFC53D;--acc2:#F5A301;--ink:#1A1204;--red:#FF5257;--blue:#4D8DFF;--green:#3ECF7A;--orange:#FF8A2A;--navH:64px;--topH:58px;--pillSpace:0px;--r:16px;--disp:'Unbounded',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{color-scheme:dark;scroll-behavior:smooth}
 html,body{background:var(--bg)}
@@ -29,12 +29,12 @@ body.dragging{user-select:none;-webkit-user-select:none}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#2E3440;border-radius:8px;border:2px solid var(--bg)}
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,197,61,.55)}
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(52rem 30rem at 12% -6%,rgba(255,197,61,.10),transparent 60%),radial-gradient(46rem 30rem at 108% 108%,rgba(77,141,255,.09),transparent 60%),radial-gradient(30rem 20rem at 85% 12%,rgba(255,82,87,.05),transparent 60%),var(--bg)}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(52rem 30rem at 12% -6%,rgba(255,197,61,.10),transparent 60%),radial-gradient(46rem 30rem at 108% 108%,rgba(77,141,255,.09),transparent 60%),radial-gradient(30rem 20rem at 85% 12%,rgba(255,62,165,.05),transparent 60%),var(--bg)}
 .bg::after{content:"";position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;height:calc(var(--topH) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(11,12,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand svg{flex:none}
-.brand b{font-family:var(--disp);font-weight:900;font-size:19px;letter-spacing:.06em;background:linear-gradient(120deg,#FFD34D,#F5A301 60%,#FF8A2A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand b{font-family:var(--disp);font-weight:900;font-size:19px;letter-spacing:.06em;background:linear-gradient(120deg,#FFD34D,#F5A301 55%,#FF3EA5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:1px}
 .topacts{display:flex;gap:8px}
 main{max-width:680px;margin:0 auto;padding:calc(var(--topH) + env(safe-area-inset-top) + 14px) 14px calc(var(--navH) + env(safe-area-inset-bottom) + 96px)}
@@ -92,14 +92,29 @@ input[type=date]{min-height:46px}
 .stepper .val{position:relative;flex:1;min-width:0}
 .stepper .val input{text-align:center;font-weight:700;font-size:19px;padding-right:34px}
 .stepper .val em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;color:var(--dim);font-weight:600;pointer-events:none}
-.gchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);white-space:nowrap;color:var(--mut);background:var(--s2)}
-.gchip i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
-.g-Грудь{color:#FF8A8D;background:rgba(255,82,87,.13);border-color:rgba(255,82,87,.4)}
-.g-Спина{color:#8FB6FF;background:rgba(77,141,255,.13);border-color:rgba(77,141,255,.4)}
-.g-Ноги{color:#FFD97A;background:rgba(255,197,61,.12);border-color:rgba(255,197,61,.4)}
-.g-Плечи{color:#7FE3AC;background:rgba(62,207,122,.12);border-color:rgba(62,207,122,.4)}
-.g-Руки{color:#E8ECF4;background:rgba(232,236,244,.1);border-color:rgba(232,236,244,.35)}
-.g-Пресс{color:#FFB073;background:rgba(255,138,42,.13);border-color:rgba(255,138,42,.4)}
+.mchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--mc);background:var(--mcbg);color:var(--mc);white-space:nowrap}
+.mchip i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.mchip.none{--mc:#9AA3B2;--mcbg:rgba(154,163,178,.1)}
+.mchip.more{--mc:#9AA3B2;--mcbg:transparent;border-style:dashed}
+.musgrid{display:flex;flex-wrap:wrap;gap:7px}
+.mtog{display:inline-flex;align-items:center;gap:7px;font-family:var(--body);font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--s2);color:var(--mut);cursor:pointer;transition:all .16s}
+.mtog i{width:8px;height:8px;border-radius:50%;background:var(--mc);opacity:.45;transition:all .16s}
+.mtog.on{border-color:var(--mc);background:var(--mcbg);color:var(--mc);box-shadow:0 0 0 1px var(--mc) inset}
+.mtog.on i{opacity:1;box-shadow:0 0 9px var(--mc)}
+.mtog:active{transform:scale(.94)}
+.musrow{display:flex;align-items:center;gap:9px;padding:9px 8px;background:var(--s2);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;position:relative}
+.musrow.drag-src{opacity:.28;border-style:dashed}
+.musrow.ghost{position:fixed;z-index:90;pointer-events:none;margin:0;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1.5px var(--acc)}
+.musrow .mr-main{flex:1;min-width:0}
+.musrow .mr-name{font-weight:700;font-size:14.5px}
+.musrow .mr-cnt{font-size:11.5px;color:var(--dim)}
+.musrow input{padding:8px 10px;font-size:15px}
+.swatch{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid rgba(255,255,255,.18);cursor:pointer;background:var(--mc);box-shadow:0 0 12px var(--mcbg);transition:transform .15s}
+.swatch:active{transform:scale(.9)}
+.pal{display:flex;flex-wrap:wrap;gap:7px;padding:4px 8px 10px 46px}
+.pal button{width:26px;height:26px;border-radius:8px;border:2px solid transparent;background:var(--mc);cursor:pointer;transition:transform .14s}
+.pal button.on{border-color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 12px var(--mc)}
+.pal button:active{transform:scale(.88)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .stat{background:linear-gradient(180deg,#171A21,#12141A);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 11px;position:relative;overflow:hidden}
 .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--sc,linear-gradient(90deg,#FFD34D,#F5A301))}
@@ -114,6 +129,15 @@ input[type=date]{min-height:46px}
 .ws-day.today .ws-val{color:var(--acc)}
 .ws-lab{font-size:10.5px;color:var(--dim);font-weight:700;text-transform:uppercase}
 .ws-day.today .ws-lab{color:var(--tx)}
+.mvb{margin-bottom:10px}
+.mvb:last-child{margin-bottom:0}
+.mvb-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12.5px;font-weight:700}
+.mvb-head i{width:8px;height:8px;border-radius:50%;background:var(--mc);box-shadow:0 0 8px var(--mc);flex:none}
+.mvb-head span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvb-head b{color:var(--mc);font-weight:800;white-space:nowrap}
+.mvb-head em{font-style:normal;color:var(--dim);font-weight:600;font-size:11px;min-width:32px;text-align:right}
+.mvb-track{height:9px;border-radius:6px;background:var(--s3);overflow:hidden}
+.mvb-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--mc),var(--mc));box-shadow:0 0 12px var(--mcbg);transition:width .55s cubic-bezier(.2,.8,.2,1)}
 .lastbox{background:rgba(77,141,255,.07);border:1px solid rgba(77,141,255,.28);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .lastbox .lb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .lastbox .lb-head span{font-size:12px;font-weight:700;color:#8FB6FF}
@@ -135,7 +159,7 @@ input[type=date]{min-height:46px}
 .setrow .sr-acts{display:flex;gap:6px}
 .sr-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor;background:currentColor}
 .pr-flame{font-size:13px;filter:drop-shadow(0 0 6px rgba(255,138,42,.8))}
-.exgroup-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.exgroup-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .exgroup-head b{font-size:14.5px;font-weight:700}
 .exgroup-head .cnt{margin-left:auto;font-size:11.5px;color:var(--dim);font-weight:600}
 .filters .frow{display:flex;gap:8px;margin-bottom:9px}
@@ -161,12 +185,13 @@ input[type=date]{min-height:46px}
 .exrow:hover{border-color:var(--line2);transform:translateY(-1px)}
 .exrow:active{transform:scale(.985)}
 .exrow .ex-main{flex:1;min-width:0}
-.exrow .ex-name{font-weight:700;font-size:15.5px;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exrow .ex-name{font-weight:700;font-size:15.5px;margin-bottom:4px}
+.exrow .ex-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
 .exrow .ex-meta{font-size:12px;color:var(--mut)}
 .exrow .ex-meta b{color:var(--acc);font-weight:700}
 .exrow .chev{color:var(--dim);flex:none}
 .draghandle{flex:none;width:26px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--dim);cursor:grab;touch-action:none;border-radius:8px}
-.draghandle:hover{color:var(--acc);background:var(--s2)}
+.draghandle:hover{color:var(--acc);background:var(--s3)}
 .draghandle svg{width:14px;height:18px;fill:currentColor}
 .exrow.drag-src{opacity:.28;border-style:dashed}
 .exrow.ghost{position:fixed;z-index:90;pointer-events:none;margin:0;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1.5px var(--acc);transform:scale(1.02)}
@@ -244,7 +269,8 @@ input[type=date]{min-height:46px}
     <div><b>ЗАЛ</b><small>журнал тренировок</small></div>
   </div>
   <div class="topacts">
-    <button class="iconbtn" data-action="share-app" aria-label="Поделиться ссылкой на приложение" title="Поделиться ссылкой"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.8l6.8-4M8.4 13.2l6.8 4"/></svg></button>
+    <button class="iconbtn" data-action="mus-open" aria-label="Группы мышц" title="Группы мышц"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></button>
+    <button class="iconbtn" data-action="share-app" aria-label="Поделиться ссылкой" title="Поделиться ссылкой"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.8l6.8-4M8.4 13.2l6.8 4"/></svg></button>
     <button class="iconbtn" data-action="data-open" aria-label="Данные и бэкап" title="Данные и бэкап"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg></button>
   </div>
 </header>
@@ -282,7 +308,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var uid=function(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);};
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v));};
 var fmtW=function(w){return Number(w).toLocaleString('ru-RU',{maximumFractionDigits:2});};
-var fmtVol=function(v){return Number(v).toLocaleString('ru-RU',{maximumFractionDigits:1});};
+var fmtVol=function(v){return Number(v).toLocaleString('ru-RU',{maximumFractionDigits:0});};
 var parseNum=function(s){var n=parseFloat(String(s).replace(',','.'));return isFinite(n)?n:NaN;};
 var pad=function(n){return String(n).padStart(2,'0');};
 var dISO=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
@@ -294,40 +320,83 @@ var F_FULL=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:
 var F_SHORT=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'});
 function dateLabel(iso){if(iso===todayISO())return 'Сегодня';if(iso===shiftISO(-1))return 'Вчера';return F_LONG.format(fromISO(iso));}
 function mondayOf(iso){var d=fromISO(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return dISO(d);}
-var GROUPS=['Грудь','Спина','Ноги','Плечи','Руки','Пресс'];
-var GCOLOR={'Грудь':'#FF5257','Спина':'#4D8DFF','Ноги':'#FFC53D','Плечи':'#3ECF7A','Руки':'#E8ECF4','Пресс':'#FF8A2A'};
-var gchip=function(g){return '<span class="gchip g-'+esc(g)+'"><i></i>'+esc(g)+'</span>';};
-var gdot=function(g){return '<span class="sr-dot" style="color:'+(GCOLOR[g]||'#9AA3B2')+'"></span>';};
+function rgba(hex,a){var h=String(hex||'#9AA3B2').replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var n=parseInt(h,16);if(!isFinite(n))return 'rgba(154,163,178,'+a+')';return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
+var PALETTE=['#FF5257','#FF8A2A','#FFC53D','#3ECF7A','#2DD4BF','#4D8DFF','#9B7BFF','#FF3EA5','#A3E635','#E8ECF4','#FF7B7F','#6E7684'];
+var DEFAULT_MUSCLES=[['Грудь','#FF5257'],['Спина','#4D8DFF'],['Ноги','#FFC53D'],['Ягодицы','#FF8A2A'],['Плечи','#3ECF7A'],['Бицепс','#FF3EA5'],['Брахиалис','#9B7BFF'],['Трицепс','#2DD4BF'],['Предплечья','#A3E635'],['Пресс','#E8ECF4'],['Икры','#FF7B7F'],['Шея','#6E7684']];
 var LS='zal.v1';
 function seed(){
-  var ex=[{id:uid(),name:'Жим лёжа',group:'Грудь',order:0},{id:uid(),name:'Присед',group:'Ноги',order:1},{id:uid(),name:'Тяга верхнего блока',group:'Спина',order:2},{id:uid(),name:'Горизонтальная тяга блока',group:'Спина',order:3},{id:uid(),name:'Жим гантелей сидя',group:'Плечи',order:4},{id:uid(),name:'Сгибания на бицепс',group:'Руки',order:5}];
+  var mus=DEFAULT_MUSCLES.map(function(m,i){return {id:uid(),name:m[0],color:m[1],order:i};});
+  var M=function(n){return mus.find(function(m){return m.name===n;}).id;};
+  var ex=[
+    {id:uid(),name:'Жим лёжа',muscles:[M('Грудь'),M('Трицепс'),M('Плечи')],order:0},
+    {id:uid(),name:'Присед',muscles:[M('Ноги'),M('Ягодицы'),M('Пресс')],order:1},
+    {id:uid(),name:'Тяга верхнего блока',muscles:[M('Спина'),M('Бицепс')],order:2},
+    {id:uid(),name:'Горизонтальная тяга блока',muscles:[M('Спина'),M('Бицепс'),M('Брахиалис')],order:3},
+    {id:uid(),name:'Жим гантелей сидя',muscles:[M('Плечи'),M('Трицепс')],order:4},
+    {id:uid(),name:'Молотки',muscles:[M('Бицепс'),M('Брахиалис'),M('Предплечья')],order:5}];
   var byName=function(n){return ex.find(function(e){return e.name===n;}).id;};
   var sets=[],t=Date.now()-40*864e5;
   var S=function(off,name,w,r,note){sets.push({id:uid(),exId:byName(name),date:shiftISO(off),weight:w,reps:r,notes:note||'',ts:t+=6e4});};
   S(-13,'Жим лёжа',50,8);S(-13,'Жим лёжа',50,8);S(-13,'Жим лёжа',50,7,'последний — отказ');
   S(-13,'Тяга верхнего блока',37.5,10);S(-13,'Тяга верхнего блока',37.5,10);S(-13,'Тяга верхнего блока',37.5,9);
-  S(-13,'Сгибания на бицепс',12,12);S(-13,'Сгибания на бицепс',12,11);S(-13,'Сгибания на бицепс',12,10);
+  S(-13,'Молотки',12,12);S(-13,'Молотки',12,11);S(-13,'Молотки',12,10);
   S(-10,'Присед',60,8);S(-10,'Присед',60,8);S(-10,'Присед',60,8,'техника ок');
   S(-10,'Жим гантелей сидя',16,10);S(-10,'Жим гантелей сидя',16,10);S(-10,'Жим гантелей сидя',16,9);
   S(-10,'Горизонтальная тяга блока',45,10);S(-10,'Горизонтальная тяга блока',45,10);S(-10,'Горизонтальная тяга блока',45,10);
   S(-7,'Жим лёжа',52.5,8);S(-7,'Жим лёжа',52.5,7);S(-7,'Жим лёжа',52.5,7);
   S(-7,'Тяга верхнего блока',40,10);S(-7,'Тяга верхнего блока',40,10);S(-7,'Тяга верхнего блока',40,9);
-  S(-7,'Сгибания на бицепс',14,10);S(-7,'Сгибания на бицепс',14,9);S(-7,'Сгибания на бицепс',14,8);
+  S(-7,'Молотки',14,10);S(-7,'Молотки',14,9);S(-7,'Молотки',14,8);
   S(-4,'Присед',65,8);S(-4,'Присед',65,7);S(-4,'Присед',65,7,'тяжело');
   S(-4,'Жим гантелей сидя',18,9);S(-4,'Жим гантелей сидя',18,9);S(-4,'Жим гантелей сидя',18,8);
   S(-4,'Горизонтальная тяга блока',47.5,10);S(-4,'Горизонтальная тяга блока',47.5,10);S(-4,'Горизонтальная тяга блока',47.5,9);
   S(-2,'Жим лёжа',55,7);S(-2,'Жим лёжа',55,7);S(-2,'Жим лёжа',55,6,'новый рабочий');
   S(-2,'Горизонтальная тяга блока',50,9);S(-2,'Горизонтальная тяга блока',50,9);S(-2,'Горизонтальная тяга блока',50,8);
-  S(-2,'Сгибания на бицепс',14,11);S(-2,'Сгибания на бицепс',14,10);S(-2,'Сгибания на бицепс',14,9);
+  S(-2,'Молотки',14,11);S(-2,'Молотки',14,10);S(-2,'Молотки',14,9);
   S(0,'Тяга верхнего блока',40,10);S(0,'Тяга верхнего блока',40,10);
-  return {v:1,exercises:ex,sets:sets,prefs:{rest:90,exSort:'custom',jrSort:'desc',onboarded:false}};
+  return {v:2,muscles:mus,exercises:ex,sets:sets,prefs:{rest:90,exSort:'custom',jrSort:'desc',onboarded:false}};
+}
+function normalize(p){
+  if(!p||!Array.isArray(p.exercises)||!Array.isArray(p.sets))return null;
+  if(!Array.isArray(p.muscles)||!p.muscles.length){
+    p.muscles=DEFAULT_MUSCLES.map(function(m,i){return {id:uid(),name:m[0],color:m[1],order:i};});
+    p.exercises.forEach(function(e){
+      var name=(typeof e.group==='string'&&e.group)?e.group:'';
+      var found=p.muscles.find(function(m){return m.name===name;});
+      if(!found&&name){found={id:uid(),name:name,color:PALETTE[p.muscles.length%PALETTE.length],order:p.muscles.length};p.muscles.push(found);}
+      e.muscles=found?[found.id]:[];delete e.group;});
+  }
+  p.muscles=p.muscles.filter(function(m){return m&&m.name;}).map(function(m,i){return {id:String(m.id||uid()),name:String(m.name),color:m.color||PALETTE[i%PALETTE.length],order:isFinite(m.order)?m.order:i};});
+  var mids=new Set(p.muscles.map(function(m){return m.id;}));
+  p.exercises=p.exercises.filter(function(e){return e&&e.name;}).map(function(e,i){
+    var arr=Array.isArray(e.muscles)?e.muscles.map(String).filter(function(id){return mids.has(id);}):[];
+    return {id:String(e.id||uid()),name:String(e.name),muscles:arr,order:isFinite(e.order)?e.order:i};});
+  var eids=new Set(p.exercises.map(function(e){return e.id;}));
+  p.sets=p.sets.filter(function(s){return s&&eids.has(String(s.exId))&&isFinite(+s.weight)&&isFinite(+s.reps)&&/^\d{4}-\d{2}-\d{2}$/.test(s.date||'');})
+    .map(function(s){return {id:String(s.id||uid()),exId:String(s.exId),date:s.date,weight:+s.weight,reps:Math.round(+s.reps),notes:String(s.notes||''),ts:+s.ts||Date.now()};});
+  p.prefs=Object.assign({rest:90,exSort:'custom',jrSort:'desc',onboarded:true},p.prefs||{});
+  p.v=2;return p;
 }
 var hadSave=false;try{hadSave=!!localStorage.getItem(LS);}catch(e){}
-function load(){try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.exercises)&&Array.isArray(p.sets)){p.prefs=Object.assign({rest:90,exSort:'custom',jrSort:'desc',onboarded:true},p.prefs||{});return p;}}}catch(e){}return seed();}
+function load(){try{var raw=localStorage.getItem(LS);if(raw){var p=normalize(JSON.parse(raw));if(p)return p;}}catch(e){}return seed();}
 var state=load();
 function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){toast('Не удалось сохранить: память заполнена','err');}}
 save();
-var ui={tab:'home',scroll:{home:0,journal:0,exercises:0},counted:false,form:{exId:'',weight:'',reps:'',date:todayISO(),notes:''},jr:{view:'all',exId:'',from:'',to:'',q:''},ex:{q:'',sort:state.prefs.exSort||'custom'},selMode:false,sel:new Set(),sheet:null,confirmCb:null,undoSnap:null};
+var ui={tab:'home',scroll:{home:0,journal:0,exercises:0},counted:false,
+  form:{exId:'',weight:'',reps:'',date:todayISO(),notes:''},
+  jr:{view:'all',exId:'',mus:'',from:'',to:'',q:''},
+  ex:{q:'',mus:'',sort:state.prefs.exSort||'custom'},
+  selMode:false,sel:new Set(),sheet:null,confirmCb:null,undoSnap:null,
+  draft:null,musEdit:null,musColor:null,musReturn:null};
+var musById=function(id){return state.muscles.find(function(m){return m.id===id;});};
+var musOrder=function(){return state.muscles.slice().sort(function(a,b){return a.order-b.order;});};
+function musclesOf(e){if(!e||!Array.isArray(e.muscles))return [];return e.muscles.map(musById).filter(Boolean);}
+function primaryColor(e){var m=musclesOf(e)[0];return m?m.color:'#9AA3B2';}
+function mchip(m){return '<span class="mchip" style="--mc:'+m.color+';--mcbg:'+rgba(m.color,.13)+'"><i></i>'+esc(m.name)+'</span>';}
+function exChips(e,max){var ms=musclesOf(e);if(!ms.length)return '<span class="mchip none"><i></i>без группы</span>';
+  var shown=ms.slice(0,max||3).map(mchip).join('');
+  if(ms.length>(max||3))shown+='<span class="mchip more">+'+(ms.length-(max||3))+'</span>';
+  return shown;}
+function exMusOptions(sel,allLabel){return '<option value="">'+(allLabel||'Все мышцы')+'</option>'+musOrder().map(function(m){return '<option value="'+m.id+'"'+(m.id===sel?' selected':'')+'>'+esc(m.name)+'</option>';}).join('');}
 var exById=function(id){return state.exercises.find(function(e){return e.id===id;});};
 var setsOf=function(id){return state.sets.filter(function(s){return s.exId===id;});};
 var sortedSets=function(arr){return arr.slice().sort(function(a,b){return a.date===b.date?a.ts-b.ts:(a.date<b.date?-1:1);});};
@@ -335,7 +404,10 @@ function lastSession(id){var ss=setsOf(id);if(!ss.length)return null;var date=ss
 function lastWeight(id){var ls=lastSession(id);return ls?ls.sets[ls.sets.length-1].weight:null;}
 function maxWeight(id){return setsOf(id).reduce(function(m,s){return Math.max(m,s.weight);},0);}
 function volume(arr){return arr.reduce(function(v,s){return v+s.weight*s.reps;},0);}
-function weekStats(){var mon=mondayOf(todayISO());var ws=state.sets.filter(function(s){return s.date>=mon&&s.date<=todayISO();});return {sessions:new Set(ws.map(function(s){return s.date;})).size,sets:ws.length,volume:volume(ws)};}
+function weekSets(){var mon=mondayOf(todayISO());return state.sets.filter(function(s){return s.date>=mon&&s.date<=todayISO();});}
+function weekStats(){var ws=weekSets();return {sessions:new Set(ws.map(function(s){return s.date;})).size,sets:ws.length,volume:volume(ws)};}
+function muscleVolume(ws){var map={};ws.forEach(function(s){var e=exById(s.exId);var ms=musclesOf(e);if(!ms.length)return;var share=s.weight*s.reps/ms.length;ms.forEach(function(m){map[m.id]=(map[m.id]||0)+share;});});
+  return Object.keys(map).map(function(id){return {m:musById(id),v:map[id]};}).filter(function(x){return x.m;}).sort(function(a,b){return b.v-a.v;});}
 function epley(w,r){return r<2?w:Math.round(w*(1+r/30)*10)/10;}
 var PLATES=[25,20,15,10,5,2.5,1.25];
 var PCOLOR={25:'#FF5257',20:'#4D8DFF',15:'#FFC53D',10:'#3ECF7A',5:'#E8ECF4',2.5:'#2E3440',1.25:'#9AA3B2'};
@@ -349,8 +421,7 @@ function toast(msg,type,undoable){var box=$('#toasts');box.innerHTML='';var el=d
   box.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove();},260);},undoable?6000:3800);}
 function destructive(mutate,msg){ui.undoSnap=JSON.parse(JSON.stringify(state));mutate();save();renderAll();toast(msg,'',true);}
 function doUndo(){if(!ui.undoSnap)return;state=ui.undoSnap;ui.undoSnap=null;save();renderAll();toast('Восстановлено','ok');}
-function shareApp(){
-  var url=location.href.split('#')[0];
+function shareApp(){var url=location.href.split('#')[0];
   if(navigator.share){navigator.share({title:'ЗАЛ — журнал тренировок',text:'Личный журнал тренировок. У каждого, кто откроет ссылку, свой журнал на своём устройстве.',url:url}).catch(function(){});return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Ссылка скопирована — отправь её, кому хочешь','ok');},function(){toast('Скопируй адрес страницы вручную и отправь его','err');});return;}
   toast('Скопируй адрес страницы и отправь его','ok');}
@@ -370,28 +441,34 @@ function timerClose(){clearInterval(TIMER.iv);clearTimeout(TIMER.hideT);TIMER.iv
 function openSheet(title,bodyHTML,key){ui.sheet=key||'sheet';var root=$('#sheetRoot');
   root.innerHTML='<div class="scrim" data-action="sheet-close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="sheet-grab"></div><div class="sheet-head"><h3>'+title+'</h3><button class="iconbtn mini" data-action="sheet-close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-body">'+bodyHTML+'</div></div>';
   root.classList.add('on');document.body.classList.add('locked');var f=root.querySelector('[autofocus]');if(f)setTimeout(function(){f.focus();},80);}
-function closeSheet(){ui.sheet=null;$('#sheetRoot').classList.remove('on');$('#sheetRoot').innerHTML='';document.body.classList.remove('locked');}
+function closeSheet(){var was=ui.sheet;ui.sheet=null;$('#sheetRoot').classList.remove('on');$('#sheetRoot').innerHTML='';document.body.classList.remove('locked');
+  if(was==='muscles'&&ui.musReturn){var cb=ui.musReturn;ui.musReturn=null;cb();}}
 function confirmSheet(title,msg,label,cb){ui.confirmCb=cb;openSheet(title,'<p style="font-size:14px;line-height:1.55;color:var(--mut);margin-bottom:16px">'+msg+'</p><button class="btn btn-solid-danger btn-block" data-action="confirm-yes">'+esc(label)+'</button><button class="btn btn-ghost btn-block" data-action="sheet-close">Отмена</button>','confirm');}
 function showOnboard(){
   openSheet('Привет! Это твой журнал',
     '<p class="onb-p">ЗАЛ хранит все записи <b>только в этом браузере на этом устройстве</b>. Аккаунтов и сервера нет: твои веса никуда не отправляются.</p>'+
-    '<p class="onb-p">Если отправишь ссылку сестре или другу — у них откроется это же приложение, но <b>свой отдельный журнал</b>. Твоих записей они не увидят, их записи к тебе не попадут.</p>'+
-    '<div class="onb-box"><p class="hintline">Сейчас внутри примеры записей за пару недель — чтобы было видно, как работают журнал, график и статистика. Их можно снести одним тапом.</p></div>'+
+    '<p class="onb-p">Если отправишь ссылку сестре или другу — у них откроется это же приложение, но <b>свой отдельный журнал</b>.</p>'+
+    '<p class="onb-p">Группы мышц <b>свои</b>: добавляй «Брахиалис», «Задняя дельта», что угодно, и вешай на упражнение сразу несколько — как «Молотки: бицепс + брахиалис».</p>'+
+    '<div class="onb-box"><p class="hintline">Сейчас внутри примеры записей за пару недель — чтобы было видно журнал, график и объём по мышцам. Их можно снести одним тапом.</p></div>'+
     '<button class="btn btn-primary btn-block" data-action="onboard-clean">Начать с чистого листа</button>'+
     '<button class="btn btn-ghost btn-block" data-action="onboard-demo">Оставить примеры и посмотреть</button>','onboard');}
 function exOptions(selId,allLabel){
   var html='<option value="">'+(allLabel||'Выбрать упражнение')+'</option>';
-  GROUPS.forEach(function(g){var list=state.exercises.filter(function(e){return e.group===g;}).sort(function(a,b){return a.order-b.order;});if(!list.length)return;
-    html+='<optgroup label="'+esc(g)+'">'+list.map(function(e){return '<option value="'+e.id+'"'+(e.id===selId?' selected':'')+'>'+esc(e.name)+'</option>';}).join('')+'</optgroup>';});
-  var other=state.exercises.filter(function(e){return GROUPS.indexOf(e.group)<0;});
-  if(other.length)html+='<optgroup label="Другое">'+other.map(function(e){return '<option value="'+e.id+'"'+(e.id===selId?' selected':'')+'>'+esc(e.name)+'</option>';}).join('')+'</optgroup>';
+  var sorted=state.exercises.slice().sort(function(a,b){return a.order-b.order;});
+  musOrder().forEach(function(m){
+    var list=sorted.filter(function(e){return musclesOf(e)[0]&&musclesOf(e)[0].id===m.id;});
+    if(!list.length)return;
+    html+='<optgroup label="'+esc(m.name)+'">'+list.map(function(e){return '<option value="'+e.id+'"'+(e.id===selId?' selected':'')+'>'+esc(e.name)+'</option>';}).join('')+'</optgroup>';});
+  var rest=sorted.filter(function(e){var ms=musclesOf(e);return !ms.length||!state.muscles.some(function(m){return m.id===ms[0].id;});});
+  if(rest.length)html+='<optgroup label="Без группы">'+rest.map(function(e){return '<option value="'+e.id+'"'+(e.id===selId?' selected':'')+'>'+esc(e.name)+'</option>';}).join('')+'</optgroup>';
   return html;}
 function stepperHTML(id,val,unit,ph,intMode){return '<div class="stepper"><button type="button" data-step="-1" data-target="'+id+'" aria-label="Уменьшить">−</button><div class="val"><input type="text" inputmode="'+(intMode?'numeric':'decimal')+'" id="'+id+'" value="'+esc(val)+'" placeholder="'+ph+'" autocomplete="off"><em>'+unit+'</em></div><button type="button" data-step="1" data-target="'+id+'" aria-label="Увеличить">+</button></div>';}
 function setRowHTML(s,e,mx,selectable){
-  var pr=mx>0&&s.weight>=mx;
+  var pr=mx>0&&s.weight>=mx,col=primaryColor(e);
+  var dot='<span class="sr-dot" style="color:'+col+'"></span>';
   if(selectable){var sel=ui.sel.has(s.id);
-    return '<div class="setrow selectable'+(sel?' selected':'')+'" data-action="sel-row" data-id="'+s.id+'"><span class="selcheck'+(sel?' on':'')+'"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>'+gdot(e?e.group:'')+'<div class="sr-main"><div class="sr-w">'+esc(e?e.name:'—')+' · <b>'+fmtW(s.weight)+'</b> кг × '+s.reps+(pr?' <span class="pr-flame">🔥</span>':'')+'</div>'+(s.notes?'<div class="sr-note">'+esc(s.notes)+'</div>':'')+'</div></div>';}
-  return '<div class="setrow">'+gdot(e?e.group:'')+'<div class="sr-main"><div class="sr-w"><b>'+fmtW(s.weight)+'</b> кг × '+s.reps+(pr?' <span class="pr-flame" title="Лучший вес в этом упражнении">🔥</span>':'')+'</div>'+(s.notes?'<div class="sr-note">'+esc(s.notes)+'</div>':'')+'</div><div class="sr-acts"><button class="iconbtn mini" data-action="edit-set" data-id="'+s.id+'" aria-label="Изменить подход"><svg viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20z"/></svg></button><button class="iconbtn mini danger" data-action="del-set" data-id="'+s.id+'" aria-label="Удалить подход"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M8 7l1 13h6l1-13"/></svg></button></div></div>';}
+    return '<div class="setrow selectable'+(sel?' selected':'')+'" data-action="sel-row" data-id="'+s.id+'"><span class="selcheck'+(sel?' on':'')+'"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>'+dot+'<div class="sr-main"><div class="sr-w">'+esc(e?e.name:'—')+' · <b>'+fmtW(s.weight)+'</b> кг × '+s.reps+(pr?' <span class="pr-flame">🔥</span>':'')+'</div>'+(s.notes?'<div class="sr-note">'+esc(s.notes)+'</div>':'')+'</div></div>';}
+  return '<div class="setrow">'+dot+'<div class="sr-main"><div class="sr-w"><b>'+fmtW(s.weight)+'</b> кг × '+s.reps+(pr?' <span class="pr-flame" title="Лучший вес в этом упражнении">🔥</span>':'')+'</div>'+(s.notes?'<div class="sr-note">'+esc(s.notes)+'</div>':'')+'</div><div class="sr-acts"><button class="iconbtn mini" data-action="edit-set" data-id="'+s.id+'" aria-label="Изменить подход"><svg viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20z"/></svg></button><button class="iconbtn mini danger" data-action="del-set" data-id="'+s.id+'" aria-label="Удалить подход"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M8 7l1 13h6l1-13"/></svg></button></div></div>';}
 function renderHome(){
   var ws=weekStats(),mon=mondayOf(todayISO());
   var days=[],i;for(i=0;i<7;i++){var d=fromISO(mon);d.setDate(d.getDate()+i);days.push(dISO(d));}
@@ -400,17 +477,22 @@ function renderHome(){
   var DL=['пн','вт','ср','чт','пт','сб','вс'];
   var strip=days.map(function(dd,idx){var v=dayVol[idx],h=Math.round(v/maxV*62);
     return '<div class="ws-day'+(dd===todayISO()?' today':'')+(v===0?' zero':'')+'"><span class="ws-val">'+(v?fmtVol(v):'')+'</span><div class="ws-bar" style="height:'+(v?Math.max(h,6):3)+'px"></div><span class="ws-lab">'+DL[idx]+'</span></div>';}).join('');
+  var mv=muscleVolume(weekSets()),mvMax=mv.length?mv[0].v:1,mvTotal=mv.reduce(function(a,x){return a+x.v;},0)||1;
+  var mvCard=mv.length?'<div class="card"><h2>Объём по мышцам · неделя</h2>'+mv.slice(0,8).map(function(x){
+    var pct=Math.round(x.v/mvTotal*100),w=Math.max(4,Math.round(x.v/mvMax*100));
+    return '<div class="mvb" style="--mc:'+x.m.color+';--mcbg:'+rgba(x.m.color,.35)+'"><div class="mvb-head"><i></i><span>'+esc(x.m.name)+'</span><b>'+fmtVol(x.v)+' кг</b><em>'+pct+'%</em></div><div class="mvb-track"><div class="mvb-fill" style="width:'+w+'%"></div></div></div>';}).join('')+
+    '<p class="hintline">Если у упражнения несколько мышц, объём делится между ними поровну.</p></div>':'';
   var f=ui.form,ls=f.exId?lastSession(f.exId):null;
   var lastbox=ls?'<div class="lastbox"><div class="lb-head"><span>Прошлый раз · '+esc(dateLabel(ls.date))+'</span><button class="btn btn-ghost btn-sm" data-action="repeat-last">Повторить</button></div><div class="setchips">'+ls.sets.map(function(s){return '<button class="setchip" data-action="prefill" data-w="'+s.weight+'" data-r="'+s.reps+'">'+fmtW(s.weight)+'×'+s.reps+'</button>';}).join('')+'</div></div>':'';
   var todaySets=sortedSets(state.sets.filter(function(s){return s.date===todayISO();})).reverse();
   var byEx={};todaySets.forEach(function(s){(byEx[s.exId]=byEx[s.exId]||[]).push(s);});
   var todayHTML=Object.keys(byEx).length?Object.keys(byEx).map(function(id){var e=exById(id);if(!e)return '';var mx=maxWeight(id);
-    return '<div class="card"><div class="exgroup-head">'+gdot(e.group)+'<b>'+esc(e.name)+'</b><span class="cnt">'+byEx[id].length+' подх.</span></div>'+byEx[id].map(function(s){return setRowHTML(s,e,mx,false);}).join('')+'</div>';}).join('')
+    return '<div class="card"><div class="exgroup-head"><span class="sr-dot" style="color:'+primaryColor(e)+'"></span><b>'+esc(e.name)+'</b>'+exChips(e,2)+'<span class="cnt">'+byEx[id].length+' подх.</span></div>'+byEx[id].map(function(s){return setRowHTML(s,e,mx,false);}).join('')+'</div>';}).join('')
     :'<div class="card empty"><div class="em-ic">🏋️</div><b>Сегодня ещё нет подходов</b><p>Разомнись — и запиши первый. Прошлые веса подскажут, с чего начать.</p></div>';
   $('#tab-home').innerHTML=
     '<div class="page-head"><h1>Сегодня</h1><span class="datechip">'+esc(F_FULL.format(new Date()))+'</span></div>'+
-    '<div class="stats"><div class="stat"><b data-count="'+ws.sessions+'">0</b><span>тренировок за неделю</span></div><div class="stat" style="--sc:linear-gradient(90deg,#4D8DFF,#3ECF7A)"><b data-count="'+ws.sets+'">0</b><span>подходов за неделю</span></div><div class="stat" style="--sc:linear-gradient(90deg,#FF8A2A,#FF5257)"><b data-count="'+Math.round(ws.volume)+'" data-exact="'+fmtVol(ws.volume)+'">0</b><span>объём за неделю, кг</span></div></div>'+
-    '<div class="card"><h2>Объём по дням · кг</h2><div class="weekstrip">'+strip+'</div></div>'+
+    '<div class="stats"><div class="stat"><b data-count="'+ws.sessions+'">0</b><span>тренировок за неделю</span></div><div class="stat" style="--sc:linear-gradient(90deg,#4D8DFF,#3ECF7A)"><b data-count="'+ws.sets+'">0</b><span>подходов за неделю</span></div><div class="stat" style="--sc:linear-gradient(90deg,#FF3EA5,#FF8A2A)"><b data-count="'+Math.round(ws.volume)+'" data-exact="'+fmtVol(ws.volume)+'">0</b><span>объём за неделю, кг</span></div></div>'+
+    '<div class="card"><h2>Объём по дням · кг</h2><div class="weekstrip">'+strip+'</div></div>'+mvCard+
     '<div class="card"><h2>Быстрое добавление подхода</h2><div class="field"><label class="f" for="qaEx">Упражнение</label><div class="rowline"><select id="qaEx">'+exOptions(f.exId)+'</select><button class="iconbtn" data-action="new-ex" aria-label="Новое упражнение" title="Новое упражнение"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>'+
     '<div id="lastboxSlot">'+lastbox+'</div>'+
     '<div class="grid2 field"><div><label class="f">Вес</label>'+stepperHTML('qaW',f.weight,'кг','0',false)+'</div><div><label class="f">Повторения</label>'+stepperHTML('qaR',f.reps,'раз','0',true)+'</div></div>'+
@@ -425,9 +507,7 @@ function renderHome(){
     var t0=performance.now();
     var step=function(t){var p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3);el.textContent=p<1?Math.round(target*e).toLocaleString('ru-RU'):(exact||target.toLocaleString('ru-RU'));if(p<1)requestAnimationFrame(step);};
     requestAnimationFrame(step);});
-  wireHome();}
-function wireHome(){
-  var ex=$('#qaEx'),w=$('#qaW'),r=$('#qaR'),d=$('#qaDate'),n=$('#qaNotes');if(!ex)return;
+  var ex=$('#qaEx'),w=$('#qaW'),r=$('#qaR'),d=$('#qaDate'),n=$('#qaNotes');
   ex.addEventListener('change',function(){ui.form.exId=ex.value;renderHome();});
   w.addEventListener('input',function(){ui.form.weight=w.value;$('#platesSlot').innerHTML=platesHTML(parseNum(w.value));});
   r.addEventListener('input',function(){ui.form.reps=r.value;});
@@ -447,10 +527,12 @@ function addSet(){
 function jrFiltered(){
   var j=ui.jr,q=j.q.trim().toLowerCase();
   var arr=state.sets.filter(function(s){
+    var e=exById(s.exId);
     if(j.exId&&s.exId!==j.exId)return false;
+    if(j.mus&&(!e||e.muscles.indexOf(j.mus)<0))return false;
     if(j.from&&s.date<j.from)return false;
     if(j.to&&s.date>j.to)return false;
-    if(q){var e=exById(s.exId);var hay=((e?e.name+' '+e.group:'')+' '+s.notes).toLowerCase();if(hay.indexOf(q)<0)return false;}
+    if(q){var hay=((e?e.name+' '+musclesOf(e).map(function(m){return m.name;}).join(' '):'')+' '+s.notes).toLowerCase();if(hay.indexOf(q)<0)return false;}
     return true;});
   arr=sortedSets(arr);if(state.prefs.jrSort==='desc')arr.reverse();return arr;}
 function renderJournal(){
@@ -462,14 +544,15 @@ function renderJournal(){
   $('#tab-journal').innerHTML=
     '<div class="page-head"><h1>Журнал</h1><button class="btn '+(ui.selMode?'btn-primary':'btn-ghost')+' btn-sm" data-action="sel-mode">'+(ui.selMode?'Готово':'Выбрать')+'</button></div>'+
     '<div class="card filters"><div class="viewchips">'+['week','month','all','custom'].map(function(v){var lab={week:'Неделя',month:'Месяц',all:'Всё',custom:'Свой диапазон'}[v];return '<button class="vchip'+(j.view===v?' on':'')+'" data-action="jr-view" data-view="'+v+'">'+lab+'</button>';}).join('')+'</div>'+
-    '<div class="frow"><select id="jrEx" aria-label="Фильтр по упражнению">'+exOptions(j.exId,'Все упражнения')+'</select></div>'+
+    '<div class="frow"><select id="jrEx" aria-label="Фильтр по упражнению">'+exOptions(j.exId,'Все упражнения')+'</select><select id="jrMus" aria-label="Фильтр по мышце">'+exMusOptions(j.mus,'Все мышцы')+'</select></div>'+
     (j.view==='custom'?'<div class="frow"><input type="date" id="jrFrom" value="'+j.from+'" aria-label="С даты"><input type="date" id="jrTo" value="'+j.to+'" aria-label="По дату"></div>':'')+
-    '<div class="frow"><input type="search" id="jrQ" value="'+esc(j.q)+'" placeholder="Поиск: упражнение или заметка" aria-label="Поиск по журналу"><button class="btn btn-ghost btn-sm" style="flex:none" data-action="jr-sort" title="Порядок сортировки">'+(state.prefs.jrSort==='desc'?'Новые ↑':'Старые ↓')+'</button></div></div>'+
+    '<div class="frow"><input type="search" id="jrQ" value="'+esc(j.q)+'" placeholder="Поиск: упражнение, мышца, заметка" aria-label="Поиск по журналу"><button class="btn btn-ghost btn-sm" style="flex:none" data-action="jr-sort" title="Порядок сортировки">'+(state.prefs.jrSort==='desc'?'Новые ↑':'Старые ↓')+'</button></div></div>'+
     (sessions||empty)+
     (ui.selMode?'<div class="bulkbar"><b>Выбрано: '+ui.sel.size+'</b><button class="btn btn-danger btn-sm" data-action="bulk-del"'+(ui.sel.size?'':' disabled style="opacity:.45"')+'>Удалить</button><button class="btn btn-ghost btn-sm" data-action="sel-mode">Отмена</button></div>':'');
-  var ex=$('#jrEx'),q=$('#jrQ'),from=$('#jrFrom'),to=$('#jrTo');
-  if(ex)ex.addEventListener('change',function(){ui.jr.exId=ex.value;renderJournal();});
-  if(q)q.addEventListener('input',function(){ui.jr.q=q.value;var pos=q.selectionStart;renderJournal();var nq=$('#jrQ');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos);}catch(e){}}});
+  var ex=$('#jrEx'),mus=$('#jrMus'),q=$('#jrQ'),from=$('#jrFrom'),to=$('#jrTo');
+  ex.addEventListener('change',function(){ui.jr.exId=ex.value;renderJournal();});
+  mus.addEventListener('change',function(){ui.jr.mus=mus.value;renderJournal();});
+  q.addEventListener('input',function(){ui.jr.q=q.value;var pos=q.selectionStart;renderJournal();var nq=$('#jrQ');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos);}catch(e){}}});
   if(from)from.addEventListener('change',function(){ui.jr.from=from.value;renderJournal();});
   if(to)to.addEventListener('change',function(){ui.jr.to=to.value;renderJournal();});}
 function setJrView(v){ui.jr.view=v;
@@ -479,7 +562,8 @@ function setJrView(v){ui.jr.view=v;
   renderJournal();}
 function exList(){
   var list=state.exercises.slice(),q=ui.ex.q.trim().toLowerCase();
-  if(q)list=list.filter(function(e){return (e.name+' '+e.group).toLowerCase().indexOf(q)>=0;});
+  if(ui.ex.mus)list=list.filter(function(e){return e.muscles.indexOf(ui.ex.mus)>=0;});
+  if(q)list=list.filter(function(e){return (e.name+' '+musclesOf(e).map(function(m){return m.name;}).join(' ')).toLowerCase().indexOf(q)>=0;});
   var s=ui.ex.sort;
   if(s==='name')list.sort(function(a,b){return a.name.localeCompare(b.name,'ru');});
   else if(s==='recent')list.sort(function(a,b){var la=lastSession(a.id),lb=lastSession(b.id);return (lb?lb.date:'')<(la?la.date:'')?-1:1;});
@@ -487,58 +571,119 @@ function exList(){
   else list.sort(function(a,b){return a.order-b.order;});
   return list;}
 function renderExercises(){
-  var list=exList(),canDrag=ui.ex.sort==='custom'&&!ui.ex.q.trim();
+  var list=exList(),canDrag=ui.ex.sort==='custom'&&!ui.ex.q.trim()&&!ui.ex.mus;
   var rows=list.map(function(e){var lw=lastWeight(e.id),ls=lastSession(e.id),cnt=setsOf(e.id).length;
-    return '<div class="exrow" data-ex-row="'+e.id+'" data-action="ex-detail" data-id="'+e.id+'">'+(canDrag?'<span class="draghandle" data-drag="'+e.id+'" aria-label="Перетащить"><svg viewBox="0 0 14 18"><circle cx="4" cy="3" r="1.7"/><circle cx="10" cy="3" r="1.7"/><circle cx="4" cy="9" r="1.7"/><circle cx="10" cy="9" r="1.7"/><circle cx="4" cy="15" r="1.7"/><circle cx="10" cy="15" r="1.7"/></svg></span>':'')+'<div class="ex-main"><div class="ex-name">'+esc(e.name)+' '+gchip(e.group)+'</div><div class="ex-meta">'+(lw!=null?'Вес: <b>'+fmtW(lw)+' кг</b>':'Вес: —')+' · '+(ls?esc(F_SHORT.format(fromISO(ls.date))):'ещё не делал')+' · '+cnt+' подх.</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>';}).join('');
+    return '<div class="exrow" data-ex-row="'+e.id+'" data-action="ex-detail" data-id="'+e.id+'">'+(canDrag?'<span class="draghandle" data-drag="'+e.id+'" aria-label="Перетащить"><svg viewBox="0 0 14 18"><circle cx="4" cy="3" r="1.7"/><circle cx="10" cy="3" r="1.7"/><circle cx="4" cy="9" r="1.7"/><circle cx="10" cy="9" r="1.7"/><circle cx="4" cy="15" r="1.7"/><circle cx="10" cy="15" r="1.7"/></svg></span>':'')+'<div class="ex-main"><div class="ex-name">'+esc(e.name)+'</div><div class="ex-chips">'+exChips(e,3)+'</div><div class="ex-meta">'+(lw!=null?'Вес: <b>'+fmtW(lw)+' кг</b>':'Вес: —')+' · '+(ls?esc(F_SHORT.format(fromISO(ls.date))):'ещё не делал')+' · '+cnt+' подх.</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>';}).join('');
   $('#tab-exercises').innerHTML=
-    '<div class="page-head"><h1>Упражнения</h1><button class="btn btn-primary btn-sm" data-action="new-ex">+ Новое</button></div>'+
-    '<div class="card filters"><div class="frow"><input type="search" id="exQ" value="'+esc(ui.ex.q)+'" placeholder="Поиск упражнения" aria-label="Поиск упражнения"><select id="exSort" style="flex:none;width:172px" aria-label="Сортировка"><option value="custom"'+(ui.ex.sort==='custom'?' selected':'')+'>Мой порядок</option><option value="name"'+(ui.ex.sort==='name'?' selected':'')+'>По названию</option><option value="recent"'+(ui.ex.sort==='recent'?' selected':'')+'>Свежие сначала</option><option value="weight"'+(ui.ex.sort==='weight'?' selected':'')+'>По весу</option></select></div>'+(canDrag?'<div class="hintline">Тяни за ⠿ слева, чтобы выстроить порядок как в своей тренировке.</div>':'')+'</div>'+
-    '<div id="exListWrap">'+(rows||'<div class="card empty"><div class="em-ic">📋</div><b>Пока пусто</b><p>Добавь первое упражнение — жим, присед или тягу.</p></div>')+'</div>';
-  var q=$('#exQ'),s=$('#exSort');
+    '<div class="page-head"><h1>Упражнения</h1><div class="rowline"><button class="btn btn-ghost btn-sm" data-action="mus-open">Мышцы</button><button class="btn btn-primary btn-sm" data-action="new-ex">+ Новое</button></div></div>'+
+    '<div class="card filters"><div class="frow"><input type="search" id="exQ" value="'+esc(ui.ex.q)+'" placeholder="Поиск упражнения или мышцы" aria-label="Поиск упражнения"><select id="exSort" style="flex:none;width:172px" aria-label="Сортировка"><option value="custom"'+(ui.ex.sort==='custom'?' selected':'')+'>Мой порядок</option><option value="name"'+(ui.ex.sort==='name'?' selected':'')+'>По названию</option><option value="recent"'+(ui.ex.sort==='recent'?' selected':'')+'>Свежие сначала</option><option value="weight"'+(ui.ex.sort==='weight'?' selected':'')+'>По весу</option></select></div>'+
+    '<div class="frow"><select id="exMus" aria-label="Фильтр по мышце">'+exMusOptions(ui.ex.mus,'Все мышцы')+'</select></div>'+
+    (canDrag?'<div class="hintline">Тяни за ⠿ слева, чтобы выстроить порядок как в своей тренировке.</div>':'')+'</div>'+
+    '<div id="exListWrap">'+(rows||'<div class="card empty"><div class="em-ic">📋</div><b>Ничего не нашлось</b><p>Смени фильтр или добавь новое упражнение.</p></div>')+'</div>';
+  var q=$('#exQ'),s=$('#exSort'),mus=$('#exMus');
   q.addEventListener('input',function(){ui.ex.q=q.value;var pos=q.selectionStart;renderExercises();var n=$('#exQ');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}});
   s.addEventListener('change',function(){ui.ex.sort=s.value;state.prefs.exSort=s.value;save();renderExercises();});
-  if(canDrag)wireDrag();}
-function wireDrag(){
-  var wrap=$('#exListWrap');if(!wrap)return;
-  wrap.querySelectorAll('[data-drag]').forEach(function(h){
+  mus.addEventListener('change',function(){ui.ex.mus=mus.value;renderExercises();});
+  if(canDrag)makeDraggable($('#exListWrap'),'[data-ex-row]','[data-drag]',function(ids){ids.forEach(function(id,i){var e=exById(id);if(e)e.order=i;});save();renderExercises();});}
+function makeDraggable(wrap,rowSel,handleSel,onDone){
+  if(!wrap)return;
+  wrap.querySelectorAll(handleSel).forEach(function(h){
     h.addEventListener('pointerdown',function(ev){
       ev.preventDefault();ev.stopPropagation();
-      var row=h.closest('[data-ex-row]');if(!row)return;
+      var row=h.closest(rowSel);if(!row)return;
       var rect=row.getBoundingClientRect();
       var ghost=row.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.left=rect.left+'px';ghost.style.top=rect.top+'px';
       document.body.appendChild(ghost);document.body.classList.add('dragging');row.classList.add('drag-src');
       var offY=ev.clientY-rect.top;
       try{h.setPointerCapture(ev.pointerId);}catch(e){}
       var move=function(e){ghost.style.top=(e.clientY-offY)+'px';
-        var els=document.elementsFromPoint(e.clientX,e.clientY);
-        var over=null;for(var i=0;i<els.length;i++){var r=els[i].closest?els[i].closest('[data-ex-row]'):null;if(r&&r!==row&&wrap.contains(r)){over=r;break;}}
+        var els=document.elementsFromPoint(e.clientX,e.clientY),over=null;
+        for(var i=0;i<els.length;i++){var r=els[i].closest?els[i].closest(rowSel):null;if(r&&r!==row&&wrap.contains(r)){over=r;break;}}
         if(over){var or=over.getBoundingClientRect();if(e.clientY<or.top+or.height/2)wrap.insertBefore(row,over);else wrap.insertBefore(row,over.nextSibling);}};
       var up=function(){h.removeEventListener('pointermove',move);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
         ghost.remove();row.classList.remove('drag-src');document.body.classList.remove('dragging');
-        Array.prototype.forEach.call(wrap.querySelectorAll('[data-ex-row]'),function(r,i){var e=exById(r.getAttribute('data-ex-row'));if(e)e.order=i;});
-        save();renderExercises();};
+        var ids=[];Array.prototype.forEach.call(wrap.querySelectorAll(rowSel),function(r){ids.push(r.getAttribute('data-ex-row')||r.getAttribute('data-mus-row'));});
+        onDone(ids);};
       h.addEventListener('pointermove',move);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});});}
 function exFormSheet(existing){
-  var e=existing||{name:'',group:'Грудь'};
-  var groups=GROUPS.slice();if(groups.indexOf(e.group)<0)groups.push(e.group);
-  openSheet(existing?'Изменить упражнение':'Новое упражнение',
-    '<div class="field"><label class="f" for="exName">Название</label><input type="text" id="exName" maxlength="60" value="'+esc(e.name)+'" placeholder="Например: Жим лёжа" autofocus></div>'+
-    '<div class="field"><label class="f" for="exGroup">Группа мышц</label><select id="exGroup">'+groups.map(function(g){return '<option'+(g===e.group?' selected':'')+'>'+esc(g)+'</option>';}).join('')+'</select></div>'+
-    '<div class="field" id="exGroupPreview">'+gchip(e.group)+'</div>'+
-    '<button class="btn btn-primary btn-block" data-action="ex-save" data-id="'+(existing?existing.id:'')+'">'+(existing?'Сохранить':'Добавить упражнение')+'</button>'+
-    (existing?'<button class="btn btn-danger btn-block" data-action="ex-del" data-id="'+existing.id+'">Удалить упражнение</button>':''),'exForm');
-  $('#exGroup').addEventListener('change',function(ev){$('#exGroupPreview').innerHTML=gchip(ev.target.value);});}
-function exSave(id){
-  var name=$('#exName').value.trim(),group=$('#exGroup').value;
+  ui.draft={id:existing?existing.id:null,name:existing?existing.name:'',muscles:existing?existing.muscles.slice():[]};
+  renderExForm();}
+function renderExForm(){
+  var d=ui.draft;if(!d)return;
+  var chips=musOrder().map(function(m){var on=d.muscles.indexOf(m.id)>=0;
+    return '<button type="button" class="mtog'+(on?' on':'')+'" style="--mc:'+m.color+';--mcbg:'+rgba(m.color,.15)+'" data-action="exm-toggle" data-id="'+m.id+'" aria-pressed="'+on+'"><i></i>'+esc(m.name)+'</button>';}).join('');
+  openSheet(d.id?'Изменить упражнение':'Новое упражнение',
+    '<div class="field"><label class="f" for="exName">Название</label><input type="text" id="exName" maxlength="60" value="'+esc(d.name)+'" placeholder="Например: Молотки"'+(d.id?'':' autofocus')+'></div>'+
+    '<div class="field"><label class="f">Мышцы — можно несколько</label><div class="musgrid">'+chips+
+    '<button type="button" class="mtog" style="--mc:#FFC53D;--mcbg:rgba(255,197,61,.15)" data-action="exm-new"><i></i>+ своя мышца</button></div>'+
+    '<p class="hintline">Например, для молотков отметь «Бицепс» и «Брахиалис». Объём тренировки разделится между ними.</p></div>'+
+    '<button class="btn btn-primary btn-block" data-action="ex-save">'+(d.id?'Сохранить':'Добавить упражнение')+'</button>'+
+    (d.id?'<button class="btn btn-danger btn-block" data-action="ex-del" data-id="'+d.id+'">Удалить упражнение</button>':''),'exForm');
+  $('#exName').addEventListener('input',function(e){ui.draft.name=e.target.value;});}
+function exSave(){
+  var d=ui.draft;if(!d)return;
+  var name=String(d.name||'').trim();
   if(!name){toast('Впиши название упражнения','err');return;}
-  if(state.exercises.some(function(e){return e.name.toLowerCase()===name.toLowerCase()&&e.id!==id;})){toast('Такое упражнение уже есть','err');return;}
-  if(id){var e=exById(id);if(e){e.name=name;e.group=group;}}
-  else{var ne={id:uid(),name:name,group:group,order:state.exercises.length};state.exercises.push(ne);ui.form.exId=ne.id;}
-  save();closeSheet();renderAll();toast(id?'Упражнение обновлено':'Упражнение добавлено','ok');}
+  if(!d.muscles.length){toast('Отметь хотя бы одну мышцу','err');return;}
+  if(state.exercises.some(function(e){return e.name.toLowerCase()===name.toLowerCase()&&e.id!==d.id;})){toast('Такое упражнение уже есть','err');return;}
+  if(d.id){var e=exById(d.id);if(e){e.name=name;e.muscles=d.muscles.slice();}}
+  else{var ne={id:uid(),name:name,muscles:d.muscles.slice(),order:state.exercises.length};state.exercises.push(ne);ui.form.exId=ne.id;}
+  var wasEdit=!!d.id;ui.draft=null;save();closeSheet();renderAll();toast(wasEdit?'Упражнение обновлено':'Упражнение добавлено','ok');}
 function exDelete(id){
   var e=exById(id);if(!e)return;var cnt=setsOf(id).length;
   confirmSheet('Удалить упражнение?','«'+esc(e.name)+'» и все его подходы ('+cnt+' шт.) будут удалены. Можно вернуть сразу после удаления.','Удалить',function(){
-    closeSheet();destructive(function(){state.exercises=state.exercises.filter(function(x){return x.id!==id;});state.sets=state.sets.filter(function(s){return s.exId!==id;});if(ui.form.exId===id)ui.form.exId='';},'Удалено: '+esc(e.name));});}
+    ui.draft=null;closeSheet();destructive(function(){state.exercises=state.exercises.filter(function(x){return x.id!==id;});state.sets=state.sets.filter(function(s){return s.exId!==id;});if(ui.form.exId===id)ui.form.exId='';},'Удалено: '+esc(e.name));});}
+function muscleEditorSheet(returnTo){
+  ui.musReturn=returnTo||null;ui.musEdit=null;ui.musColor=null;renderMuscles();}
+function renderMuscles(){
+  var rows=musOrder().map(function(m){
+    var cnt=state.exercises.filter(function(e){return e.muscles.indexOf(m.id)>=0;}).length;
+    var editing=ui.musEdit===m.id;
+    var pal=ui.musColor===m.id?'<div class="pal">'+PALETTE.map(function(c){return '<button style="--mc:'+c+'" class="'+(c.toLowerCase()===String(m.color).toLowerCase()?'on':'')+'" data-action="mus-color" data-id="'+m.id+'" data-color="'+c+'" aria-label="Цвет '+c+'"></button>';}).join('')+'</div>':'';
+    return '<div class="musrow" data-mus-row="'+m.id+'" style="--mc:'+m.color+';--mcbg:'+rgba(m.color,.3)+'">'+
+      '<span class="draghandle" data-drag="'+m.id+'" aria-label="Перетащить"><svg viewBox="0 0 14 18"><circle cx="4" cy="3" r="1.7"/><circle cx="10" cy="3" r="1.7"/><circle cx="4" cy="9" r="1.7"/><circle cx="10" cy="9" r="1.7"/><circle cx="4" cy="15" r="1.7"/><circle cx="10" cy="15" r="1.7"/></svg></span>'+
+      '<button class="swatch" style="--mc:'+m.color+';--mcbg:'+rgba(m.color,.4)+'" data-action="mus-pal" data-id="'+m.id+'" aria-label="Выбрать цвет"></button>'+
+      '<div class="mr-main">'+(editing?'<input type="text" id="musEditInput" maxlength="32" value="'+esc(m.name)+'" autofocus>':'<div class="mr-name">'+esc(m.name)+'</div><div class="mr-cnt">'+cnt+' упр.</div>')+'</div>'+
+      (editing?'<button class="iconbtn mini" data-action="mus-save" data-id="'+m.id+'" aria-label="Сохранить"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></button>':'<button class="iconbtn mini" data-action="mus-edit" data-id="'+m.id+'" aria-label="Переименовать"><svg viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20z"/></svg></button>')+
+      '<button class="iconbtn mini danger" data-action="mus-del" data-id="'+m.id+'" aria-label="Удалить мышцу"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M8 7l1 13h6l1-13"/></svg></button></div>'+pal;}).join('');
+  openSheet('Группы мышц',
+    '<div class="field"><label class="f" for="musNew">Новая группа</label><div class="rowline"><input type="text" id="musNew" maxlength="32" placeholder="Например: Брахиалис, Задняя дельта"><button class="btn btn-primary btn-sm" style="flex:none" data-action="mus-add">Добавить</button></div></div>'+
+    '<p class="hintline" style="margin-bottom:12px">Цвет — квадратик слева, имя — карандаш, порядок — тяни за ⠿. Удаление мышцы не трогает упражнения и подходы.</p>'+
+    '<div id="musListWrap">'+(rows||'<div class="empty"><b>Список пуст</b><p>Добавь первую группу выше.</p></div>')+'</div>','muscles');
+  var inp=$('#musNew');
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();musAdd();}});
+  var ei=$('#musEditInput');
+  if(ei)ei.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();musSave(ui.musEdit);}});
+  makeDraggable($('#musListWrap'),'[data-mus-row]','[data-drag]',function(ids){ids.forEach(function(id,i){var m=musById(id);if(m)m.order=i;});save();renderMuscles();renderAll();});}
+function musAdd(){
+  var inp=$('#musNew');if(!inp)return;
+  var name=inp.value.trim();
+  if(!name){toast('Впиши название мышцы','err');return;}
+  if(state.muscles.some(function(m){return m.name.toLowerCase()===name.toLowerCase();})){toast('Такая группа уже есть','err');return;}
+  var used=state.muscles.map(function(m){return String(m.color).toLowerCase();});
+  var color=PALETTE.find(function(c){return used.indexOf(c.toLowerCase())<0;})||PALETTE[state.muscles.length%PALETTE.length];
+  var nm={id:uid(),name:name,color:color,order:state.muscles.length};
+  state.muscles.push(nm);
+  if(ui.draft&&ui.draft.muscles.indexOf(nm.id)<0)ui.draft.muscles.push(nm.id);
+  save();renderMuscles();renderAll();toast('Группа «'+esc(name)+'» добавлена','ok');}
+function musSave(id){
+  var m=musById(id),inp=$('#musEditInput');if(!m||!inp)return;
+  var name=inp.value.trim();
+  if(!name){toast('Название не может быть пустым','err');return;}
+  if(state.muscles.some(function(x){return x.name.toLowerCase()===name.toLowerCase()&&x.id!==id;})){toast('Такое название уже есть','err');return;}
+  m.name=name;ui.musEdit=null;save();renderMuscles();renderAll();toast('Название обновлено','ok');}
+function musDelete(id){
+  var m=musById(id);if(!m)return;
+  var cnt=state.exercises.filter(function(e){return e.muscles.indexOf(id)>=0;}).length;
+  ui.musReturn=null;
+  confirmSheet('Удалить группу?','«'+esc(m.name)+'» исчезнет из списка и снимется с '+cnt+' упр. Сами упражнения и подходы останутся. Можно вернуть сразу после.','Удалить группу',function(){
+    closeSheet();
+    destructive(function(){
+      state.muscles=state.muscles.filter(function(x){return x.id!==id;});
+      state.exercises.forEach(function(e){e.muscles=e.muscles.filter(function(x){return x!==id;});});
+      if(ui.draft)ui.draft.muscles=ui.draft.muscles.filter(function(x){return x!==id;});
+      if(ui.ex.mus===id)ui.ex.mus='';if(ui.jr.mus===id)ui.jr.mus='';
+    },'Группа «'+esc(m.name)+'» удалена');});}
 function sparkSVG(points,color){
   if(points.length<2)return '<div class="hintline" style="padding:8px 0">Мало данных для графика — нужно минимум две тренировки.</div>';
   var W=440,H=110,P=14,ws=points.map(function(p){return p.w;});
@@ -556,9 +701,9 @@ function exDetailSheet(id){
   var lw=lastWeight(id),lastSet=ss[ss.length-1],orm=lastSet?epley(lastSet.weight,lastSet.reps):null;
   var hist=dates.slice().reverse().slice(0,8).map(function(dd){return '<div class="hist-date">'+esc(dateLabel(dd))+' · '+esc(F_SHORT.format(fromISO(dd)))+'</div><div class="setchips">'+byDate[dd].map(function(s){return '<span class="setchip" style="cursor:default">'+fmtW(s.weight)+'×'+s.reps+'</span>';}).join('')+'</div>';}).join('');
   openSheet(esc(e.name),
-    '<div style="margin-bottom:12px">'+gchip(e.group)+'</div>'+
+    '<div class="setchips" style="margin-bottom:12px">'+exChips(e,12)+'</div>'+
     '<div class="det-stats"><div class="det-stat"><b>'+(lw!=null?fmtW(lw)+' кг':'—')+'</b><span>последний вес</span></div><div class="det-stat"><b>'+ss.length+'</b><span>подходов всего</span></div><div class="det-stat"><b>'+(orm!=null?'≈'+fmtW(orm):'—')+'</b><span>1ПМ расчёт, кг</span></div></div>'+
-    '<div class="spark-wrap"><div class="sp-lab">Рабочий вес по тренировкам</div>'+sparkSVG(points,GCOLOR[e.group]||'#FFC53D')+'</div>'+
+    '<div class="spark-wrap"><div class="sp-lab">Рабочий вес по тренировкам</div>'+sparkSVG(points,primaryColor(e))+'</div>'+
     '<h2 style="margin-bottom:2px">История</h2>'+(hist||'<div class="hintline" style="padding:10px 0">Подходов ещё не было.</div>')+'<div style="height:14px"></div>'+
     '<button class="btn btn-ghost btn-block" data-action="ex-edit" data-id="'+e.id+'">Изменить</button><button class="btn btn-danger btn-block" data-action="ex-del" data-id="'+e.id+'">Удалить</button>','detail');}
 function setFormSheet(id){
@@ -579,28 +724,24 @@ function setSave(id){
 function dataSheet(){
   var size=(JSON.stringify(state).length/1024).toFixed(1);
   openSheet('Данные и бэкап',
-    '<div class="data-stat"><span>Упражнений</span><b>'+state.exercises.length+'</b></div><div class="data-stat"><span>Подходов записано</span><b>'+state.sets.length+'</b></div><div class="data-stat"><span>Размер в памяти телефона</span><b>'+size+' КБ</b></div>'+
-    '<div class="onb-box" style="margin-top:12px"><p class="hintline"><b style="color:var(--tx)">Где живут данные.</b> Только в этом браузере на этом устройстве. По той же ссылке у другого человека — свой отдельный журнал, твоих записей там нет. Очистка данных Safari в настройках iPhone сотрёт журнал — поэтому делай бэкап. Перенос на другой телефон: экспорт JSON → импорт JSON там.</p></div>'+
+    '<div class="data-stat"><span>Упражнений</span><b>'+state.exercises.length+'</b></div><div class="data-stat"><span>Групп мышц</span><b>'+state.muscles.length+'</b></div><div class="data-stat"><span>Подходов записано</span><b>'+state.sets.length+'</b></div><div class="data-stat"><span>Размер в памяти телефона</span><b>'+size+' КБ</b></div>'+
+    '<div class="onb-box" style="margin-top:12px"><p class="hintline"><b style="color:var(--tx)">Где живут данные.</b> Только в этом браузере на этом устройстве. По той же ссылке у другого человека — свой отдельный журнал. Очистка данных Safari сотрёт журнал — делай бэкап. Перенос на другой телефон: экспорт JSON → импорт JSON там.</p></div>'+
     '<button class="btn btn-primary btn-block" data-action="share-app">Поделиться ссылкой на приложение</button>'+
     '<button class="btn btn-ghost btn-block" data-action="export-json">⬇ Бэкап JSON</button><button class="btn btn-ghost btn-block" data-action="export-csv">⬇ Экспорт CSV для таблиц</button><button class="btn btn-ghost btn-block" data-action="import-trigger">⬆ Восстановить из JSON</button><button class="btn btn-danger btn-block" data-action="clear-all">Очистить все данные</button>','data');}
 function download(name,content,mime){var blob=new Blob([content],{type:mime});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
-function exportJSON(){download('zal-backup-'+todayISO()+'.json',JSON.stringify({app:'zal',v:1,exportedAt:new Date().toISOString(),exercises:state.exercises,sets:state.sets,prefs:state.prefs},null,1),'application/json');toast('Бэкап сохранён в Файлы','ok');}
+function exportJSON(){download('zal-backup-'+todayISO()+'.json',JSON.stringify({app:'zal',v:2,exportedAt:new Date().toISOString(),muscles:state.muscles,exercises:state.exercises,sets:state.sets,prefs:state.prefs},null,1),'application/json');toast('Бэкап сохранён в Файлы','ok');}
 function exportCSV(){
-  var rows=[['Дата','Упражнение','Группа мышц','Вес (кг)','Повторения','Заметки']];
-  sortedSets(state.sets).forEach(function(s){var e=exById(s.exId);rows.push([s.date,e?e.name:'',e?e.group:'',String(s.weight).replace('.',','),s.reps,s.notes]);});
+  var rows=[['Дата','Упражнение','Мышцы','Вес (кг)','Повторения','Заметки']];
+  sortedSets(state.sets).forEach(function(s){var e=exById(s.exId);rows.push([s.date,e?e.name:'',musclesOf(e).map(function(m){return m.name;}).join(' + '),String(s.weight).replace('.',','),s.reps,s.notes]);});
   var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');
   download('zal-'+todayISO()+'.csv',csv,'text/csv;charset=utf-8');toast('CSV сохранён — открой в Google Таблицах','ok');}
 function importJSON(file){
   var rd=new FileReader();
   rd.onload=function(){try{
-    var p=JSON.parse(rd.result),exs=p.exercises,sets=p.sets;
-    if(!Array.isArray(exs)||!Array.isArray(sets))throw 0;
-    var cleanEx=exs.filter(function(e){return e&&e.name;}).map(function(e,i){return {id:String(e.id||uid()),name:String(e.name),group:(typeof e.group==='string'&&e.group)?e.group:'Другое',order:isFinite(e.order)?e.order:i};});
-    var ids=new Set(cleanEx.map(function(e){return e.id;}));
-    var cleanSets=sets.filter(function(s){return s&&ids.has(String(s.exId))&&isFinite(+s.weight)&&isFinite(+s.reps)&&/^\d{4}-\d{2}-\d{2}$/.test(s.date||'');})
-      .map(function(s){return {id:String(s.id||uid()),exId:String(s.exId),date:s.date,weight:+s.weight,reps:Math.round(+s.reps),notes:String(s.notes||''),ts:+s.ts||Date.now()};});
-    if(!cleanEx.length)throw 0;
-    destructive(function(){state.exercises=cleanEx;state.sets=cleanSets;},'Импортировано: '+cleanEx.length+' упр., '+cleanSets.length+' подх.');
+    var p=normalize(JSON.parse(rd.result));
+    if(!p||!p.exercises.length)throw 0;
+    p.prefs.onboarded=true;
+    destructive(function(){state=p;ui.form.exId='';ui.ex.mus='';ui.jr.mus='';},'Импортировано: '+p.exercises.length+' упр., '+p.sets.length+' подх.');
     closeSheet();
   }catch(e){toast('Файл не похож на бэкап ЗАЛ','err');}};
   rd.readAsText(file);}
@@ -625,7 +766,7 @@ document.addEventListener('click',function(e){
   var sb=e.target.closest('[data-step]');
   if(sb){if(e.detail===0)applyStep(sb);return;}
   var t=e.target.closest('[data-action]');if(!t)return;
-  var a=t.getAttribute('data-action');
+  var a=t.getAttribute('data-action'),id=t.getAttribute('data-id');
   if(a==='tab'){var tab=t.getAttribute('data-tab');if(tab===ui.tab)return;
     ui.scroll[ui.tab]=window.scrollY;
     if(ui.tab==='journal'&&ui.selMode){ui.selMode=false;ui.sel.clear();}
@@ -638,20 +779,31 @@ document.addEventListener('click',function(e){
   if(a==='repeat-last'){var ls=ui.form.exId&&lastSession(ui.form.exId);if(ls){var s=ls.sets[ls.sets.length-1];ui.form.weight=String(s.weight).replace('.',',');ui.form.reps=String(s.reps);renderHome();}return;}
   if(a==='prefill'){ui.form.weight=String(t.getAttribute('data-w')).replace('.',',');ui.form.reps=t.getAttribute('data-r');renderHome();return;}
   if(a==='new-ex'){exFormSheet(null);return;}
-  if(a==='ex-save'){exSave(t.getAttribute('data-id')||null);return;}
-  if(a==='ex-edit'){exFormSheet(exById(t.getAttribute('data-id')));return;}
-  if(a==='ex-del'){exDelete(t.getAttribute('data-id'));return;}
-  if(a==='ex-detail'){if(!e.target.closest('[data-drag]'))exDetailSheet(t.getAttribute('data-id'));return;}
-  if(a==='edit-set'){setFormSheet(t.getAttribute('data-id'));return;}
-  if(a==='set-save'){setSave(t.getAttribute('data-id'));return;}
-  if(a==='del-set'){var id=t.getAttribute('data-id');if(!state.sets.some(function(x){return x.id===id;}))return;
+  if(a==='ex-edit'){exFormSheet(exById(id));return;}
+  if(a==='ex-save'){exSave();return;}
+  if(a==='ex-del'){exDelete(id);return;}
+  if(a==='exm-toggle'){if(!ui.draft)return;var k=ui.draft.muscles.indexOf(id);
+    if(k>=0)ui.draft.muscles.splice(k,1);else ui.draft.muscles.push(id);
+    var on=ui.draft.muscles.indexOf(id)>=0;t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));return;}
+  if(a==='exm-new'){muscleEditorSheet(function(){renderExForm();});return;}
+  if(a==='ex-detail'){if(!e.target.closest('[data-drag]'))exDetailSheet(id);return;}
+  if(a==='mus-open'){muscleEditorSheet(null);return;}
+  if(a==='mus-add'){musAdd();return;}
+  if(a==='mus-edit'){ui.musEdit=id;ui.musColor=null;renderMuscles();return;}
+  if(a==='mus-save'){musSave(id);return;}
+  if(a==='mus-pal'){ui.musColor=ui.musColor===id?null:id;ui.musEdit=null;renderMuscles();return;}
+  if(a==='mus-color'){var m=musById(id);if(m){m.color=t.getAttribute('data-color');save();renderMuscles();renderAll();}return;}
+  if(a==='mus-del'){musDelete(id);return;}
+  if(a==='edit-set'){setFormSheet(id);return;}
+  if(a==='set-save'){setSave(id);return;}
+  if(a==='del-set'){if(!state.sets.some(function(x){return x.id===id;}))return;
     if(ui.sheet==='setForm')closeSheet();
     destructive(function(){state.sets=state.sets.filter(function(x){return x.id!==id;});ui.sel.delete(id);},'Подход удалён');return;}
   if(a==='del-session'){var dd=t.getAttribute('data-date');var cnt=state.sets.filter(function(s){return s.date===dd;}).length;
     confirmSheet('Удалить тренировку?','Все подходы за '+esc(dateLabel(dd))+' ('+cnt+' шт.) будут удалены. Можно вернуть сразу после.','Удалить тренировку',function(){
       closeSheet();destructive(function(){state.sets=state.sets.filter(function(s){return s.date!==dd;});},'Тренировка '+esc(dateLabel(dd))+' удалена');});return;}
   if(a==='sel-mode'){ui.selMode=!ui.selMode;ui.sel.clear();renderJournal();return;}
-  if(a==='sel-row'){var sid=t.getAttribute('data-id');if(ui.sel.has(sid))ui.sel.delete(sid);else ui.sel.add(sid);renderJournal();return;}
+  if(a==='sel-row'){if(ui.sel.has(id))ui.sel.delete(id);else ui.sel.add(id);renderJournal();return;}
   if(a==='bulk-del'){if(!ui.sel.size)return;var n=ui.sel.size,ids=new Set(ui.sel);
     destructive(function(){state.sets=state.sets.filter(function(s){return !ids.has(s.id);});ui.sel.clear();ui.selMode=false;},'Удалено подходов: '+n);return;}
   if(a==='jr-view'){setJrView(t.getAttribute('data-view'));return;}
@@ -669,7 +821,7 @@ document.addEventListener('click',function(e){
   if(a==='export-json'){exportJSON();return;}
   if(a==='export-csv'){exportCSV();return;}
   if(a==='import-trigger'){$('#importFile').click();return;}
-  if(a==='clear-all'){confirmSheet('Очистить всё?','Все упражнения и подходы будут удалены из памяти телефона. Сначала можно сделать бэкап. Возврат доступен сразу после очистки.','Очистить всё',function(){
+  if(a==='clear-all'){confirmSheet('Очистить всё?','Все упражнения и подходы будут удалены из памяти телефона. Группы мышц останутся. Сначала можно сделать бэкап.','Очистить всё',function(){
       closeSheet();destructive(function(){state.exercises=[];state.sets=[];ui.form.exId='';},'Все данные очищены');});return;}
   if(a==='confirm-yes'){var cb=ui.confirmCb;ui.confirmCb=null;if(cb)cb();return;}
   if(a==='sheet-close'){closeSheet();return;}
